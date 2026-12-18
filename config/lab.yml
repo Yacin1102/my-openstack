@@ -1,0 +1,24 @@
+---
+# Settings specific to this machine, read by Kolla-Ansible on top of globals.yml.
+# install.sh copies this file to /etc/kolla/globals.d/lab.yml.
+# Check your network card names with: ip -br link
+
+# Linux system the OpenStack containers are built on.
+kolla_base_distro: "ubuntu"
+
+# Management card (VirtualBox adapter 2, host-only, fixed address 192.168.56.10).
+# OpenStack's services talk to each other through it, and you reach the dashboard on it.
+network_interface: "enp0s8"
+
+# Card handed to Neutron for the public network (adapter 3, host-only, promiscuous mode "Allow All").
+# It must be switched on but have NO address.
+neutron_external_interface: "enp0s9"
+
+# Address where OpenStack answers: the dashboard is at http://<this address>.
+# It must be free on the management network. Keep the double quotes:
+# install.sh reads this value to print the dashboard address.
+kolla_internal_vip_address: "192.168.56.11"
+
+# How instances run: "qemu" works everywhere, including inside VirtualBox.
+# Use "kvm" instead if /dev/kvm exists on the machine: it is much faster.
+nova_compute_virt_type: "qemu"
