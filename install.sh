@@ -88,13 +88,15 @@ cp "$HERE/config/lab.yml" "/etc/kolla/globals.d/lab.yml"
 
 # --- 8. Install OpenStack ------------------------------------------------------
 #   bootstrap-servers   prepare Ubuntu: install Docker, adjust system settings
-#   prechecks           look for problems (card names, busy ports) before going further
+#   prechecks           look for problems (card names, busy ports) before going further.
+#                       --use-test-images: accept the project's public test images from
+#                       quay.io, which are meant for labs like this one, not production
 #   deploy              download the containers, configure and start every service (the long part)
 # Then install the "openstack" command to check the cloud from the terminal,
 # pinned to the package versions tested with 2026.1 (-c = constraints file),
 #   post-deploy         write the admin login files, including /etc/kolla/clouds.yaml
 kolla-ansible bootstrap-servers -i "$INVENTORY"
-kolla-ansible prechecks -i "$INVENTORY"
+kolla-ansible prechecks -i "$INVENTORY" --use-test-images
 kolla-ansible deploy -i "$INVENTORY"
 
 pip install python-openstackclient -c "https://releases.openstack.org/constraints/upper/2026.1"

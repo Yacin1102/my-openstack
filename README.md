@@ -86,9 +86,10 @@ If a step fails, fix the cause and run the same command again.
 
 ## Limits
 
-This is a cloud for learning and testing, not for real data. Everything runs
+- This is a cloud for learning and testing, not for real data. Everything runs
 on one machine, so nothing takes over if it fails, and the dashboard uses plain
 HTTP.
+- Uses the Kolla project's public test images, which are not meant for production.
 
 ## Credits
 
