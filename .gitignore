@@ -1,0 +1,11 @@
+# Secrets generated on each machine by Kolla-Ansible
+passwords.yml
+clouds.yaml
+*-openrc.sh
+
+# Terraform: downloaded provider, and the state of your cloud
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+crash.log
