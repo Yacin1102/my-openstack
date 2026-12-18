@@ -22,3 +22,7 @@ kolla_internal_vip_address: "192.168.56.11"
 # How instances run: "qemu" works everywhere, including inside VirtualBox.
 # Use "kvm" instead if /dev/kvm exists on the machine: it is much faster.
 nova_compute_virt_type: "qemu"
+
+# Seconds Kolla-Ansible waits for Docker, for example while it downloads an image.
+# The default is 120, too short on a slow connection.
+docker_client_timeout: 600
