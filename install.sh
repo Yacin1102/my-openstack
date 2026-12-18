@@ -55,6 +55,7 @@ pip install -U pip
 # Install Kolla-Ansible from the stable/2026.1 branch, matching OpenStack 2026.1
 # and the 2026.1 documentation.
 pip install "git+https://opendev.org/openstack/kolla-ansible@stable/2026.1"
+pip install docker dbus-python -c "https://releases.openstack.org/constraints/upper/2026.1"
 
 # --- 4. Configuration folder and example files ---------------------------------
 # /etc/kolla holds everything Kolla-Ansible reads: settings, passwords, inventory.
